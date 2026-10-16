@@ -6,16 +6,7 @@ subjects to a large multimodal knowledge graph, iteratively re-retrieves across
 hops (**HTRR**), and serializes evidence as an Entity x Attribute matrix (**SEAP**)
 for grounded generation.
 
-> Paper: ME2-MMKG-RAG (manuscript in preparation, 2026 — venue/DOI to be added at release)
-> Code: Python 3 / PyTorch / Google Colab A100
 
----
-
-## News
-
-- **[2026]** Initial code release (offline construction + online inference + evaluation).
-  Built on Qwen3-VL, Jina CLIP v2, EGTR, and the M3-VQA / E-VQA / InfoSeek
-  benchmarks (see [Acknowledgements](#acknowledgements).
 
 ## Method
 
@@ -70,11 +61,7 @@ Drive; every stage is resumable.
 # 3. run all cells in order (each cell = one pipeline stage; see notebook headers)
 ```
 
-Cell 2 installs the only extra dependencies
-([`requirements_colab.txt`](requirements_colab.txt): `transformers>=4.57,<5`,
-`accelerate`, `timm>=0.9`, `gdown`, `sentencepiece`, plus FAISS GPU/CPU).
-Cell 4 downloads Wikidata5M, M3-VQA, E-VQA + the controlled KB, and InfoSeek
-from their official releases — size-probed, cached on Drive, resumable.
+
 
 ## How to run / eval
 
@@ -111,9 +98,6 @@ colab_pipeline/
     └── ME2_MMKG_RAG_Colab.ipynb   ← the runnable pipeline (cells 0–14)
 ```
 
-Determinism: `SEED=42`, greedy decoding for every MLLM call, exact (no ANN)
-retrieval, fixed iteration order — model revision SHAs, library versions and a
-per-stage ledger are recorded in `logs/` so any published number can be traced.
 
 ## Ablations
 
@@ -124,40 +108,3 @@ seed: `full` · `no_multi_entity` (cap linking to 1 entity) · `no_htrr`
 data only). Output: `metrics/ablations.json`, delta figure, LaTeX fragments
 (`figures/ablations_ours.tex`).
 
-
-
-## How to cite
-
-If you use ME2-MMKG-RAG, please cite the work and these key components as applicable:
-
-```bibtex
-@misc{me2mmkgrag2026,
-  title     = {ME2-MMKG-RAG: Multi-Entity Multimodal Knowledge-Graph RAG for KB-VQA},
-  year      = {2026},
-  author    = {TODO: author list},
-  institution = {TODO: institution},
-  note      = {Manuscript in preparation; code at \url{https://github.com/Ahmed-oth/ME2-MMKG-RAG}},
-}
-
-
-```
-
-
-## Acknowledgements
-
-This implementation builds on the open releases of
-[Wikidata5M](https://deepgraphlearning.github.io/project/wikidata5m),
-[M3-VQA](https://github.com/CASIA-IVA-Lab/M3VQA),
-[E-VQA / Encyclopedic-VQA](https://github.com/google-research/google-research/tree/master/encyclopedic_vqa),
-[InfoSeek](https://github.com/open-vision-language/infoseek),
-[EGTR](https://github.com/naver-ai/egtr),
-[Qwen3-VL](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct),
-[Jina CLIP v2](https://huggingface.co/jinaai/jina-clip-v2), and the Qwen2.5-VL
-and Think-on-Graph lines of work cited above. Datasets and pre-trained models
-remain subject to their respective licenses and terms of use.
-
-## License
-
-Released for academic research; the distribution license is stated in the
-release (or contact the authors). Datasets and checkpoints are governed by
-their own terms.
