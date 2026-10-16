@@ -1,0 +1,34 @@
+# ============================================================================
+# ME^2-MMKG-RAG -- extra pip installs for Google Colab
+# ============================================================================
+# Colab already ships: torch, torchvision, numpy, pandas, matplotlib, PIL,
+# sqlite3 (stdlib), huggingface_hub, tqdm, requests, scikit-learn.
+#
+# ONLY the packages below are installed by notebook cell 2
+# (pip install -q -r requirements_colab.txt). FAISS is installed separately in
+# cell 2 (faiss-gpu-cu12 with automatic fallback to faiss-cpu) because the
+# right wheel depends on the runtime's CUDA version, which pip markers cannot
+# express. Nothing else is added.
+#
+# Install command used by the notebook:
+#   pip install -q -r requirements_colab.txt
+# ============================================================================
+
+# --- Multimodal LLM engine (Qwen3-VL). transformers >= 4.57 is REQUIRED for
+# Qwen3VLForConditionalGeneration. Colab's preinstalled transformers is older,
+# so this pin is what forces the upgrade.
+transformers>=4.57,<5
+
+# --- Required by transformers Qwen3-VL inference (accelerate device placement).
+accelerate>=1.0
+
+# --- EGTR scene-graph generation depends on timm for its ResNet-50 backbone
+# (pinned >= 0.9 for modern torch compatibility; the egtr repo's own
+# requirement of timm==0.5.4 predates Colab's torch 2.x and does not install).
+timm>=0.9
+
+# --- Google Drive file fetch (EGTR checkpoints are hosted on Google Drive).
+gdown>=5
+
+# --- Tokenizer backend needed by some fast tokenizers.
+sentencepiece
