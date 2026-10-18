@@ -12,7 +12,7 @@ for grounded generation.
 
 ME2-MMKG-RAG separates KB-VQA into two phases.
 
-**Offline** - build once over Wikidata5M (4.8M entities / 20.5M triples in SQLite)
+**Offline** - build once over Wikidata5M (4.8M entities / 21M triples in SQLite)
 plus the M3-VQA Wikipedia KB: per-entity textual subgraphs **G_t** and rich
 descriptions extracted by Qwen3-VL (O4a); visual subgraphs **G_v** with bounding
 boxes and relations from EGTR scene-graph generation (O4b); Qwen3-VL unifies the
@@ -33,8 +33,7 @@ summary, the cited evidence) for interpretability.
 
 ## Results
 
-Overall EM (%) as reported in the paper (baselines from the respective publications;
-reproduced in [`me2/baselines.py`](me2/baselines.py)):
+Overall EM (%) as reported in the paper:
 
 | Benchmark | Qwen2.5-VL zero-shot | Best prior | **ME2-MMKG-RAG** |
 |---|---|---|---|
@@ -42,8 +41,7 @@ reproduced in [`me2/baselines.py`](me2/baselines.py)):
 | E-VQA (EM, all) | 19.7 | 37.1 (Wiki-R1) | **37.5** |
 | InfoSeek (all) | 19.2 | 44.1 (Wiki-R1) | **42.2** |
 
-Ablations over the paper's six configurations (multi-entity, HTRR, SEAP,
-cross-entity merging, section text) are produced by this repo as
+ Ablations over the full model and five ablated configurations (multi-entity, HTRR, SEAP, cross-entity merging, section text) are produced by this repo as 
 `metrics/ablations.json` + LaTeX table fragments — see [Ablations](#ablations).
 
 ## Get started
